@@ -5,6 +5,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CourseCard } from '@/components/courses/CourseCard';
 import { CourseInquiryCta } from '@/components/courses/CourseInquiryCta';
+import { CandidateInterestForm } from '@/components/courses/CandidateInterestForm';
 import { openCourses, closedCourses } from '@/lib/courses';
 import { upfrontPaymentUrl } from '@/lib/payment';
 
@@ -30,6 +31,9 @@ export default function CoursesPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#open-programs" className="inline-flex items-center gap-2 rounded-md bg-[#d8f078] px-5 py-3 text-sm font-semibold text-[#20251f] transition-colors hover:bg-[#e6fb9a]">
                 Explore courses <ArrowRight size={16} />
+              </a>
+              <a href="#candidate-interest" className="inline-flex items-center gap-2 rounded-md border border-white/20 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10">
+                Register your interest <ArrowRight size={16} />
               </a>
               <Link href="/hackathon" className="inline-flex items-center gap-2 rounded-md border border-white/20 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10">
                 Explore the hackathon
@@ -133,6 +137,17 @@ export default function CoursesPage() {
               ))}
             </div>
             
+          </Container>
+        </section>
+
+        <section id="candidate-interest" className="py-16 sm:py-20">
+          <Container className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+            <div>
+              <p className="section-kicker">NEXIQUILL ACADEMY</p>
+              <h2 className="section-title text-3xl">Interested in a course?</h2>
+              <p className="mt-4 text-sm leading-6 text-[#687064]">Share your contact details and education or work status. Our team can follow up with course information and next steps.</p>
+            </div>
+            <CandidateInterestForm />
           </Container>
         </section>
 
