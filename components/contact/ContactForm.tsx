@@ -1,10 +1,9 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import type { FormEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { courses } from '@/lib/courses';
-
-type Feedback = { type: 'success' | 'error'; message: string } | null;
+import { createContactMailto } from '@/lib/contact-email';
 
 type ContactFormProps = {
   inquiryType?: 'general' | 'course';
@@ -21,47 +20,29 @@ const courseQuestionTypes = [
 ];
 
 export function ContactForm({ inquiryType = 'general', selectedCourseSlug }: ContactFormProps) {
-  const [sending, setSending] = useState(false);
-  const [feedback, setFeedback] = useState<Feedback>(null);
   const isCourseInquiry = inquiryType === 'course';
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSending(true);
-    setFeedback(null);
 
-    const form = event.currentTarget;
-    const formData = new FormData(form);
+    const formData = new FormData(event.currentTarget);
     const course = courses.find((item) => item.slug === formData.get('course'));
-    const questionType = formData.get('questionType');
-    const message = isCourseInquiry
-      ? `[Course enquiry]\nCourse: ${course?.title || 'Not specified'}\nTopic: ${questionType || 'Not specified'}\n\n${String(formData.get('message') || '')}`
-      : formData.get('message');
+    const subject = isCourseInquiry && course
+      ? `Course inquiry: ${course.title}`
+      : 'Website inquiry';
+    const body = [
+      `Name: ${formData.get('name')}`,
+      `Email: ${formData.get('email')}`,
+      `Phone: ${formData.get('phone') || 'Not provided'}`,
+      ...(isCourseInquiry
+        ? [`Course: ${course?.title || 'Not specified'}`, `Topic: ${formData.get('questionType')}`]
+        : []),
+      '',
+      'Message:',
+      String(formData.get('message') || ''),
+    ].join('\n');
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.get('name'),
-          email: formData.get('email'),
-          phone: formData.get('phone'),
-          message,
-        }),
-      });
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || 'We could not send your message. Please try again.');
-      }
-
-      setFeedback({ type: 'success', message: result.data?.message || 'Thanks. Your message has been received.' });
-      form.reset();
-    } catch (error) {
-      setFeedback({ type: 'error', message: error instanceof Error ? error.message : 'We could not send your message. Please try again.' });
-    } finally {
-      setSending(false);
-    }
+    window.location.href = createContactMailto(subject, body);
   }
 
   return (
@@ -97,10 +78,9 @@ export function ContactForm({ inquiryType = 'general', selectedCourseSlug }: Con
         </label>
       </div>
       <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <button type="submit" disabled={sending} className="inline-flex items-center gap-2 rounded-md bg-[#20251f] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#394136] disabled:cursor-wait disabled:opacity-60">{sending ? 'Sending...' : 'Send inquiry'} {!sending && <ArrowUpRight size={16} />}</button>
-        <p className="text-xs leading-5 text-[#858d81]">Your details are used only to respond to this inquiry.</p>
+        <button type="submit" className="inline-flex items-center gap-2 rounded-md bg-[#20251f] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#394136]">Open email to send inquiry <ArrowUpRight size={16} /></button>
+        <p className="text-xs leading-5 text-[#858d81]">Your email app will open with your inquiry ready to send.</p>
       </div>
-      {feedback && <p role="status" aria-live="polite" className={`mt-5 border-t pt-4 text-sm ${feedback.type === 'success' ? 'border-[#9bb27a] text-[#435b35]' : 'border-[#d8967d] text-[#9a4c35]'}`}>{feedback.message}</p>}
     </form>
   );
 }

@@ -1,51 +1,24 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import type { FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
-
-type Feedback = { type: 'success' | 'error'; message: string } | null;
+import { createContactMailto } from '@/lib/contact-email';
 
 export function CandidateInterestForm() {
-  const [sending, setSending] = useState(false);
-  const [feedback, setFeedback] = useState<Feedback>(null);
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSending(true);
-    setFeedback(null);
-
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const message = [
-      '[Course candidate interest]',
+    const formData = new FormData(event.currentTarget);
+    const body = [
+      `Name: ${formData.get('name')}`,
+      `Email: ${formData.get('email')}`,
+      `Phone: ${formData.get('phone')}`,
       `Current status: ${formData.get('educationStatus')}`,
       `Education / qualification: ${formData.get('qualification')}`,
+      '',
+      'I am interested in learning more about the courses.',
     ].join('\n');
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.get('name'),
-          email: formData.get('email'),
-          phone: formData.get('phone'),
-          message,
-        }),
-      });
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || 'We could not submit your details. Please try again.');
-      }
-
-      setFeedback({ type: 'success', message: 'Thank you for submitting your details. Your interest has been received.' });
-      form.reset();
-    } catch (error) {
-      setFeedback({ type: 'error', message: error instanceof Error ? error.message : 'We could not submit your details. Please try again.' });
-    } finally {
-      setSending(false);
-    }
+    window.location.href = createContactMailto('Course candidate interest', body);
   }
 
   return (
@@ -79,17 +52,11 @@ export function CandidateInterestForm() {
         </label>
       </div>
       <div className="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <button type="submit" disabled={sending} className="inline-flex items-center gap-2 rounded-md bg-[#20251f] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#394136] disabled:cursor-wait disabled:opacity-60">
-          {sending ? 'Submitting...' : 'Submit your interest'} {!sending && <ArrowRight size={16} />}
+        <button type="submit" className="inline-flex items-center gap-2 rounded-md bg-[#20251f] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#394136]">
+          Open email to send your interest <ArrowRight size={16} />
         </button>
-        <p className="text-xs leading-5 text-[#858d81]">We&apos;ll use your details to follow up about the courses.</p>
+        <p className="text-xs leading-5 text-[#858d81]">Your email app will open with your details ready to send.</p>
       </div>
-      {feedback && (
-        <p role="status" aria-live="polite" className={`mt-5 border-t pt-4 text-sm ${feedback.type === 'success' ? 'border-[#9bb27a] text-[#435b35]' : 'border-[#d8967d] text-[#9a4c35]'}`}>
-          {feedback.message}
-          {feedback.type === 'success' ? <> For more details, <a href="/contact" className="font-semibold underline">contact our team</a>.</> : null}
-        </p>
-      )}
     </form>
   );
 }
