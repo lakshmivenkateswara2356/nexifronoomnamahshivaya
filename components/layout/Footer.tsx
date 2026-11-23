@@ -18,6 +18,7 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#596253]">Explore</h3>
             <ul className="mt-4 space-y-3 text-sm text-[#687064]">
               <li><Link href="/courses">Courses</Link></li>
+              <li><Link href="/webinar">Free Webinar</Link></li>
               <li><Link href="/hackathon">Tech Hackathon</Link></li>
               <li><Link href="/services">Services</Link></li>
             </ul>
