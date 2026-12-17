@@ -9,6 +9,7 @@ import { Container } from '@/components/ui/Container';
 
 const navItems = [
   { label: 'Courses', href: '/courses' },
+  { label: 'Career Program', href: '/career-training' },
   { label: 'Webinar', href: '/webinar' },
   { label: 'Hackathon', href: '/hackathon' },
   { label: 'Services', href: '/services' },

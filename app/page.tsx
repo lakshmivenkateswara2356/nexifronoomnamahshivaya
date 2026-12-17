@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, BrainCircuit, CloudCog, Code2, GraduationCap, Layers3, LifeBuoy, MessageCircle, ShieldCheck, Trophy, Workflow } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BrainCircuit, BriefcaseBusiness, CloudCog, Code2, GraduationCap, Layers3, LifeBuoy, MessageCircle, ShieldCheck, Trophy, Workflow } from 'lucide-react';
 import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -48,13 +48,20 @@ export default function HomePage() {
               <div><p className="section-kicker">LEARN, BUILD, COMPETE</p><h2 className="section-title">Grow your technology skills with Nexiquill.</h2></div>
               <p className="max-w-md leading-7 text-[#687064]">Explore practical learning programs and put your ideas to the test in our upcoming tech hackathon.</p>
             </div>
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               <Link href="/courses" className="group rounded-lg border border-[#20251f]/10 bg-white p-7 transition-colors hover:bg-[#fbfcf8] sm:p-9">
                 <div className="flex items-center justify-between"><span className="grid h-11 w-11 place-items-center rounded-md bg-[#e9ecdf] text-[#536e3a]"><GraduationCap size={21} /></span><ArrowUpRight size={17} className="text-[#818a7c] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></div>
                 <p className="mt-7 text-xs font-semibold tracking-[0.15em] text-[#738064]">NEXIQUILL ACADEMY</p>
                 <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#20251f]">Python Full Stack + Generative AI</h3>
                 <p className="mt-3 max-w-lg text-sm leading-6 text-[#687064]">Live learning, real-world projects, clear first-batch pricing, and a 3-month paid internship opportunity.</p>
                 <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#47533c]">Explore courses <ArrowRight size={15} /></span>
+              </Link>
+              <Link href="/career-training" className="group rounded-lg border border-[#20251f]/10 bg-[#dfe8ce] p-7 transition-colors hover:bg-[#edf2df] sm:p-9">
+                <div className="flex items-center justify-between"><span className="grid h-11 w-11 place-items-center rounded-md bg-white text-[#536e3a]"><BriefcaseBusiness size={21} /></span><ArrowUpRight size={17} className="text-[#818a7c] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></div>
+                <p className="mt-7 text-xs font-semibold tracking-[0.15em] text-[#738064]">CAREER TRAINING / 2026</p>
+                <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#20251f]">Training & internship for the workplace.</h3>
+                <p className="mt-3 max-w-lg text-sm leading-6 text-[#687064]">A guided pathway with course materials, practical assignments, internship exposure, and performance review.</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#47533c]">View career program <ArrowRight size={15} /></span>
               </Link>
               <Link href="/webinar" className="group rounded-lg border border-[#20251f]/10 bg-[#e9ecdf] p-7 transition-colors hover:bg-[#f0f2e8] sm:p-9">
                 <div className="flex items-center justify-between"><span className="grid h-11 w-11 place-items-center rounded-md bg-white text-[#536e3a]"><MessageCircle size={21} /></span><ArrowUpRight size={17} className="text-[#818a7c] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></div>
